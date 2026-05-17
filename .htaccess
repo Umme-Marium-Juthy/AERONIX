@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# ১. ফাইল এক্সটেনশন (.php) লুকানোর জন্য
+# এর ফলে localhost/aeronix/about.php এর বদলে শুধু localhost/aeronix/about লিখলেই হবে
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# ২. ডিরেক্টরি ব্রাউজিং বন্ধ করার জন্য (Security)
+# যাতে কেউ সরাসরি আপনার ফোল্ডারের ফাইল লিস্ট দেখতে না পারে
+Options -Indexes
+
+# ৩. এরর পেজ হ্যান্ডেল করা (যদি ফাইল না পাওয়া যায়)
+# ErrorDocument 404 /aeronix/404.php
